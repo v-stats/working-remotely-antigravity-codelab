@@ -56,6 +56,23 @@ class TestOrderDiscounts(unittest.TestCase):
             42.96,
         )
 
+    def test_negative_subtotal_raises_value_error(self) -> None:
+        # Negative subtotal should be rejected with ValueError
+        with self.assertRaises(ValueError):
+            calculate_final_total(-0.01, None, date(2026, 11, 4))
+
+    def test_zero_subtotal_returns_zero(self) -> None:
+        # $0.00 subtotal is valid and should remain $0.00 with or without a promo
+        promo = PromoCode(code="SAVE10", percent_off=10.0, fixed_off=5.0)
+        self.assertEqual(
+            calculate_final_total(0.00, None, date(2026, 11, 4)),
+            0.00,
+        )
+        self.assertEqual(
+            calculate_final_total(0.00, promo, date(2026, 11, 4)),
+            0.00,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -25,10 +25,10 @@ def calculate_final_total(
     if promo is None:
         return round(subtotal, 2)
 
-    if promo.expires_on is not None and today >= promo.expires_on:
+    if promo.expires_on is not None and today > promo.expires_on:
         raise ValueError(f"Promo code {promo.code} has expired.")
 
     discounted = subtotal * (1.0 - (promo.percent_off / 100.0))
     discounted = discounted - promo.fixed_off
 
-    return discounted
+    return round(max(0.0, discounted), 2)
